@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cotton-crop-fusion"
+version = "0.1.0"
+description = "Masked shared-latent fusion of DSSAT, WOFOST and AquaCrop cotton simulations"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "scipy>=1.10",
+  "PyYAML>=6.0",
+  "matplotlib>=3.7",
+  "torch>=2.2",
+  "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[project.scripts]
+cropfusion-prepare = "cropfusion.cli.prepare:main"
+cropfusion-train = "cropfusion.cli.train:main"
+cropfusion-evaluate = "cropfusion.cli.evaluate:main"
+cropfusion-predict = "cropfusion.cli.predict:main"
+cropfusion-rolling = "cropfusion.cli.rolling:main"
+cropfusion-train-baseline = "cropfusion.cli.train_baseline:main"
+cropfusion-compare = "cropfusion.cli.compare:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
